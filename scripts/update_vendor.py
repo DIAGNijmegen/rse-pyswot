@@ -86,7 +86,8 @@ def create_dict(
             f"CHANGES WILL BE OVERWRITTEN BY {Path(__file__).name}\n"
         )
         f.write(f"# From {commit_id}\n")
-        f.write(f"{varname}: dict[str, list[str]] = {repr(var)}\n")
+        f.write("from types import MappingProxyType\n")
+        f.write(f"{varname}: MappingProxyType[str, list[str]] = MappingProxyType({repr(var)})\n")
 
 
 def calculate_sha256(filename: Path) -> str:
