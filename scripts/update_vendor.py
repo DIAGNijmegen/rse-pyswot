@@ -88,8 +88,8 @@ def create_dict(
         f.write(f"# From {commit_id}\n")
         f.write("from types import MappingProxyType\n")
         f.write(
-           f"{varname}: MappingProxyType[str, list[str]] = "
-           f"MappingProxyType({repr(var)})\n"
+            f"{varname}: MappingProxyType[str, list[str]] = "
+            f"MappingProxyType({repr(var)})\n"
         )
 
 
