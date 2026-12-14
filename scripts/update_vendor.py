@@ -87,7 +87,9 @@ def create_dict(
         )
         f.write(f"# From {commit_id}\n")
         f.write("from types import MappingProxyType\n")
-        f.write(f"{varname}: MappingProxyType[str, list[str]] = MappingProxyType({repr(var)})\n")
+        f.write(
+            f"{varname}: MappingProxyType[str, list[str]] = MappingProxyType({repr(var)})\n"
+        )
 
 
 def calculate_sha256(filename: Path) -> str:
